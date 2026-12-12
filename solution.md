@@ -26,3 +26,21 @@ system rewrites the query and retries instead of blindly answering
 -> Generate only after evidence evaluation
 -> Private KB first, web fallback when needed
 
+### Product components and Tech:
+- langgraph: controls the agentic decision workflow
+
+- Pinecone: stores the company's private embedded knowledge
+
+- HuggingFace Embeddings: convert document chunks and queries into vectors
+
+- Groq LLM: performs routing, grading, query rewriting and grounded generation
+
+- Tavily: provides external web search when internal evidence is insufficient
+
+- FastAPI: exposes the applictaion through backend APIs
+
+- HTML/CSS/Javascript UI: gives employees a simple chat exerience and displays the execution trace
+
+- SQLite audit logging: records the decision path for basic debugging and transparency
+
+- Document ingenstion: lets authorized staff add PDF, TXT, markdown and DOCX knowledge.

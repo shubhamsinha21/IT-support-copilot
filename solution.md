@@ -1,0 +1,20 @@
+Build an Enterprise IT Support Agentic RAG Copilot.
+
+- The system searches the trusted private
+company knowledge base first. 
+- It then evaluates the retrieved evidence before generating an answer. 
+- If the private evidence is weak, the workflow can use Tavily web search. 
+- If the evidence is still weak, the
+system rewrites the query and retries instead of blindly answering
+
+**Process:**
+1. Employee asks a question
+2. langgraph routes the request, decides that query should be answered from retrieved info, web search, external tool call.
+3. Retrieve relevant chunks from the private Pinocone knowldege base
+4. Grade whether the private evidence is strong enough 
+5A. GOOD -> Generate a grounded answer from company knowledge
+6B. WEAK -> Search the web using Tavily
+6. Grade the web evidence
+7. If needed, rewrite the query and retry
+8. Return the answer, sources and decision trace
+9. 

@@ -1,4 +1,4 @@
-Build an Enterprise IT Support Agentic RAG Copilot.
+## Build an Enterprise IT Support Agentic RAG Copilot.
 
 - The system searches the trusted private
 company knowledge base first. 
@@ -16,5 +16,13 @@ system rewrites the query and retries instead of blindly answering
 6B. WEAK -> Search the web using Tavily
 6. Grade the web evidence
 7. If needed, rewrite the query and retry
-8. Return the answer, sources and decision trace
-9. 
+8. Return the answer, *sources* and *decision trace*
+
+### Agentic RAG vs Normal RAG
+- Normal RAG follows a mostly fixed path: Question -> Retrieve -> Generate
+- Agentic RAG follows a diverse path: 
+-> Retrieve, grade and retry when necessary
+-> Consition langgraph routing
+-> Generate only after evidence evaluation
+-> Private KB first, web fallback when needed
+

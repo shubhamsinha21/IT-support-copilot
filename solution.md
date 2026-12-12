@@ -2,12 +2,15 @@
 
 - The system searches the trusted private
 company knowledge base first. 
+
 - It then evaluates the retrieved evidence before generating an answer. 
+
 - If the private evidence is weak, the workflow can use Tavily web search. 
+
 - If the evidence is still weak, the
 system rewrites the query and retries instead of blindly answering
 
-**Process:**
+## Process
 
 1. Employee asks a question
 
@@ -17,15 +20,15 @@ system rewrites the query and retries instead of blindly answering
 
 4. Grade whether the private evidence is strong enough 
 
-5A. GOOD -> Generate a grounded answer from company knowledge
+5. GOOD -> Generate a grounded answer from company knowledge
 
-5B. WEAK -> Search the web using Tavily
+6. WEAK -> Search the web using Tavily
 
-6. Grade the web evidence
+7. Grade the web evidence
 
-7. If needed, rewrite the query and retry
+8. If needed, rewrite the query and retry
 
-8. Return the answer, *sources* and *decision trace*
+9. Return the answer, *sources* and *decision trace*
 
 ### Agentic RAG vs Normal RAG
 
@@ -33,32 +36,35 @@ system rewrites the query and retries instead of blindly answering
 
 - Agentic RAG follows a diverse path: 
 
--> Retrieve, grade and retry when necessary
--> Consition langgraph routing
--> Generate only after evidence evaluation
--> Private KB first, web fallback when needed
+i. Retrieve, grade and retry when necessary
+
+ii. Consition langgraph routing
+
+iii. Generate only after evidence evaluation
+
+iv. Private KB first, web fallback when needed
 
 ### Product components and Tech:
 
-- langgraph: controls the agentic decision workflow
+**langgraph**: controls the agentic decision workflow
 
-- Pinecone: stores the company's private embedded knowledge
+**Pinecone**: stores the company's private embedded knowledge
 
-- HuggingFace Embeddings: convert document chunks and queries into vectors
+**HuggingFace Embeddings**: convert document chunks and queries into vectors
 
-- Groq LLM: performs routing, grading, query rewriting and grounded generation
+**Groq LLM**: performs routing, grading, query rewriting and grounded generation
 
-- Tavily: provides external web search when internal evidence is insufficient
+**Tavily**: provides external web search when internal evidence is insufficient
 
-- FastAPI: exposes the applictaion through backend APIs
+**FastAPI**: exposes the applictaion through backend APIs
 
-- HTML/CSS/Javascript UI: gives employees a simple chat exerience and displays the execution trace
+**HTML/CSS/Javascript UI**: gives employees a simple chat exerience and displays the execution trace
 
-- SQLite audit logging: records the decision path for basic debugging and transparency
+**SQLite audit logging**: records the decision path for basic debugging and transparency
 
-- Document ingestion: lets authorized staff add PDF, TXT, markdown and DOCX knowledge.
+**Document ingestion**: lets authorized staff add PDF, TXT, markdown and DOCX knowledge.
 
-- Deployment (digital ocean): ai-native cloud platform and supports ci-cd architecture to make deployments
+**Deployment (digital ocean)**: ai-native cloud platform and supports ci-cd architecture to make deployments
 
 ### Expected Business Value
 
@@ -92,3 +98,30 @@ Customer Problem -> Understand the Workflow -> Connect Company Knowledge ->
 Build Agentic RAG -> Expose APIs -> Build the UI -> Test -> Deploy -> Observe ->
 Improve
 ```
+
+### Workflow Details
+
+1. Router: classifies whether the question needs retrieval
+2. KB Search: searches private indexed documents using vector retrieval
+3. KB Grader: checks whether KB chunks are enough to answer
+4. Web Search: uses tavily only when KB is insufficient
+5. Web Grader: checks whether web search evidence is useful
+6. Generator: produces a grounded answer and source type
+
+## Langgraph Design
+(state stores the facts needed for controleed decision making)
+
+question: original user question
+web_results: tavily search results
+retry_count: prevents infinite loops
+kb_docs: retrieved private documents
+source_used: kb/web/both/none
+answer: final grounded response
+
+### Why tavily ?
+(web search built for AI agents and RAG workflows)
+
+1. Real-time search
+2. LLM-readt results: easier to pass into generation
+3. Fallback source: complements private knowledge
+4. Industry pattern: internal search first, external search second

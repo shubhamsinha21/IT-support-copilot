@@ -26,3 +26,7 @@ Grounded answer (cite whether answer came from KB or web)
 ```
 
 **Note**: Do not search the public web until internal evidence is insufficient.
+
+
+### Agentic RAG architecture with Tavily Search and Pinecone
+![Architecture](RAG-architecture.png)

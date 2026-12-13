@@ -25,6 +25,7 @@ def get_embeddings():
     
     return _embeddings
 
+# function to manage index
 def ensure_index():
     if not settings.pinecone_api_key:
         raise RuntimeError("PINECONE_API_KEY is missing")
@@ -61,6 +62,8 @@ def ensure_index():
             time.sleep(1)
     return pc.Index(settings.pinecone_index_name)
 
+# function for storing vectors inside pinecone
+
 def get_vectorstore():
     global _vectorstore
     
@@ -73,3 +76,12 @@ def get_vectorstore():
         )
         
     return _vectorstore
+
+# function to retrive data
+def get_retriever():
+    return get_vectorstore().as_retriever(search_kwargs={"k": settings.top_k})
+
+# function to add documents (chunks)
+def add_documents(chunks):
+    store = get_vectorstore()
+    return store.add_documents(chunks)

@@ -24,3 +24,39 @@ def get_embeddings():
         )
     
     return _embeddings
+
+def ensure_index():
+    if not settings.pinecone_api_key:
+        raise RuntimeError("PINECONE_API_KEY is missing")
+    
+    
+    pc = Pinecone(api_key=settings.pinecone_api_key)
+    
+    index_names = pc.list_indexes().names()
+    
+    if settings.pinecone_index_name in index_names:
+        index_info = pc.describe_index(settings.pinecone_index_name)
+        
+        if index_info.dimension != EMBEDDING_DIMENSION:
+            raise RuntimeError(
+                f"Pinecone index dimension mismatch. "
+                f"Expected {EMBEDDING_DIMENSION}, "
+                f"found {index_info.dimension}."
+            )
+            
+    else:
+        pc.create_index(
+            name=settings.pinecone_index_name,
+            dimension=EMBEDDING_DIMENSION,
+            metric="cosine",
+            spec=ServerlessSpec(
+                cloud="aws",
+                region="us-east-1",
+            ),
+        )
+
+        while not pc.describe_index(
+            settings.pinecone_index_name
+        ).status["ready"]:
+            time.sleep(1)
+    return pc.Index(settings.pinecone_index_name)

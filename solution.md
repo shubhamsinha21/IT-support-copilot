@@ -125,3 +125,5 @@ answer: final grounded response
 2. LLM-readt results: easier to pass into generation
 3. Fallback source: complements private knowledge
 4. Industry pattern: internal search first, external search second
+
+**Note**: First we have implemented the Agentic RAG architecture for our workflow. Then we build the actual product.

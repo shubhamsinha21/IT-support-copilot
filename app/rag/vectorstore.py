@@ -12,3 +12,15 @@ _embeddings = None
 _vectorstore = None
 
 EMBEDDING_DIMENSION = 384
+
+def get_embeddings():
+    global _embeddings
+    
+    if _embeddings is None:
+        _embeddings = HuggingFaceEmbeddings(
+            model_name=settings.embedding_model,
+            model_kwargs={"device": "cpu"},
+            encode_kwargs={"normalize_embeddings": True},
+        )
+    
+    return _embeddings

@@ -127,3 +127,15 @@ answer: final grounded response
 4. Industry pattern: internal search first, external search second
 
 **Note**: First we have implemented the Agentic RAG architecture for our workflow. Then we build the actual product.
+
+### Extra info
+Why we are using constructor file ?
+
+- we are using modular coding
+- writing code as module
+- separate out the folders
+- we need this __init__.py file
+- so python interpretor will understand that
+- in this folder, you've some functions
+- makes easier to import any other files from that folder
+- this is called local package concept

@@ -1,3 +1,43 @@
 .venv
 .env
 .pycache
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+
+
+# Logs
+*.log
+
+# Local Database
+*.db
+*.sqlite3
+
+# User Uploaded Documents
+uploads/*
+!uploads/.gitkeep
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Python Tools
+.ruff_cache/
+.mypy_cache/
+
+# OS Files
+.DS_Store

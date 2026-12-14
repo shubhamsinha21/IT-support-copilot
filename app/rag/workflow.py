@@ -51,3 +51,8 @@ def web_search_tool():
         )
     return _web_search
 
+# Logic for tracing execution state
+
+def add_trace(state: AgentState, message: str):
+    return [*state.get("trace", []), message]
+

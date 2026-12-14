@@ -1,11 +1,7 @@
-from app.services.ingestion import load_file, chunk_documents
-from pathlib import Path
-from app.rag.vectorstore import add_documents
+# This is the final app endpoint
+# we are using this to run the app
 
-docs = load_file(Path("data/sample_kb/company_it_handbook.md"))
-chunks = chunk_documents(docs)
+import uvicorn
 
-# print(docs)
-# print(len(docs))
-
-add_documents(chunks)
+if __name__ == "__main__":
+    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)

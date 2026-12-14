@@ -12,3 +12,26 @@ settings = get_settings()
 
 _llm = None
 _web_search = None
+
+# Initialize the LLM instance only once
+
+from langchain_groq import ChatGroq
+
+# Initialize the LLM instance only once
+def llm():
+    global _llm
+
+    if _llm is None:
+        # Check whether the Groq API key is configured
+        if not settings.groq_api_key:
+            raise RuntimeError("GROQ_API_KEY is missing")
+
+        # Initialize Groq LLM with deterministic responses
+        _llm = ChatGroq(
+            model=settings.groq_model,
+            temperature=0,
+            api_key=settings.groq_api_key,
+        )
+
+    return _llm
+

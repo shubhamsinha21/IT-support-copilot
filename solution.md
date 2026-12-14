@@ -139,3 +139,13 @@ Why we are using constructor file ?
 - in this folder, you've some functions
 - makes easier to import any other files from that folder
 - this is called local package concept
+
+### Points
+
+1. While we are using production grade apps, we need to maintain a configuration file.
+
+2. For this, we use a library called *pydantic-settings*
+
+3. We are using sqlite3 because its free, but we must use a premium database while working at production level in a company.
+
+4. In case of using fastapi and we need to create interface. so it is must to create template and static folders

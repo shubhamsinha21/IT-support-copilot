@@ -1,111 +1,399 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ app_name }}</title>
+    <meta
+      name="theme-color"
+      content="#090d18"
+    />
+    <title>FixPath — IT Support Copilot</title>
     <link rel="stylesheet" href="/static/css/style.css" />
   </head>
+
   <body>
-    <div class="shell">
+    <div class="app-shell">
+
+      <!-- LEFT SIDEBAR -->
       <aside class="sidebar">
-        <div>
-          <div class="brand-badge">FDE Project</div>
-          <h1>IT Support<br />Agentic RAG</h1>
-          <p class="muted">
-            Private company knowledge first. External web only when evidence is
-            weak.
-          </p>
+
+        <div class="sidebar-top">
+
+          <a href="/" class="brand">
+            <div class="brand-icon">F</div>
+            <div class="brand-text">
+              <span class="brand-name">FixPath</span>
+              <span class="brand-subtitle">IT SUPPORT COPILOT</span>
+            </div>
+          </a>
+
+          <button id="openUpload" class="new-doc-btn">
+            <span class="btn-icon">+</span>
+            <span>Add Company Document</span>
+          </button>
+
+          <div class="sidebar-section">
+            <span class="section-label">WORKSPACE</span>
+
+            <div class="sidebar-nav-item active">
+              <span class="nav-icon">◈</span>
+              <span>IT Support Assistant</span>
+            </div>
+
+            <div class="sidebar-nav-item">
+              <span class="nav-icon">⌘</span>
+              <span>Knowledge Workspace</span>
+              <span class="nav-tag">KB</span>
+            </div>
+          </div>
+
+          <div class="workflow-card">
+            <div class="workflow-heading">
+              <div>
+                <span class="workflow-icon">⌘</span>
+                <strong>Agentic Workflow</strong>
+              </div>
+              <span class="live-indicator">LIVE</span>
+            </div>
+
+            <p class="workflow-description">
+              How FixPath processes your questions.
+            </p>
+
+            <div class="workflow-steps">
+              <div class="workflow-step">
+                <span class="step-number">01</span>
+                <span>Intent classification</span>
+              </div>
+
+              <div class="workflow-step">
+                <span class="step-number">02</span>
+                <span>Knowledge retrieval</span>
+              </div>
+
+              <div class="workflow-step">
+                <span class="step-number">03</span>
+                <span>Evidence evaluation</span>
+              </div>
+
+              <div class="workflow-step">
+                <span class="step-number">04</span>
+                <span>Web fallback</span>
+              </div>
+
+              <div class="workflow-step">
+                <span class="step-number">05</span>
+                <span>Query rewrite & retry</span>
+              </div>
+
+              <div class="workflow-step">
+                <span class="step-number">06</span>
+                <span>Grounded response</span>
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        <div class="workflow-card">
-          <h3>LangGraph Workflow</h3>
-          <div class="flow-step">1. Route question</div>
-          <div class="flow-step">2. Retrieve private KB</div>
-          <div class="flow-step">3. Grade evidence</div>
-          <div class="flow-step">4. Web fallback if weak</div>
-          <div class="flow-step">5. Rewrite & retry</div>
-          <div class="flow-step">6. Grounded answer</div>
+        <div class="sidebar-bottom">
+          <div class="sidebar-divider"></div>
+
+          <div class="sidebar-info">
+            <div class="info-icon">✦</div>
+            <div>
+              <strong>Knowledge-first assistance</strong>
+              <p>Private knowledge before external sources.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-version">
+            <span class="version-dot"></span>
+            FixPath Workspace
+            <span class="version-label">v1.0</span>
+          </div>
         </div>
 
-        <button id="openUpload" class="secondary-btn">
-          + Add Company Document
-        </button>
       </aside>
 
-      <main class="main">
+
+      <!-- MAIN CHAT AREA -->
+      <main class="main-content">
+
         <header class="topbar">
-          <div>
-            <span class="status-dot"></span>
-            <span>Enterprise Knowledge Copilot</span>
+          <div class="topbar-left">
+            <div class="mobile-brand-icon">F</div>
+            <div>
+              <div class="topbar-title">IT Support Assistant</div>
+              <div class="topbar-subtitle">
+                Your intelligent IT knowledge companion
+              </div>
+            </div>
           </div>
-          <span class="pill">Agentic RAG</span>
+
+          <div class="topbar-right">
+            <div class="system-status">
+              <span class="status-dot"></span>
+              <span>System operational</span>
+            </div>
+
+            <div class="topbar-divider"></div>
+
+            <div class="product-pill">
+              <span class="pill-icon">✧</span>
+              Agentic RAG
+            </div>
+          </div>
         </header>
 
+
         <section id="chat" class="chat-area">
+
+          <div class="welcome-section">
+            <div class="welcome-icon">
+              <span>✦</span>
+            </div>
+
+            <div class="welcome-eyebrow">
+              WELCOME TO FIXPATH
+            </div>
+
+            <h1>
+              Your IT questions.<br />
+              <span>Clearer answers.</span>
+            </h1>
+
+            <p class="welcome-description">
+              Get reliable IT support answers grounded in your company's
+              knowledge base, with external research when needed.
+            </p>
+
+            <div class="welcome-capabilities">
+              <div class="capability">
+                <span class="capability-icon">◈</span>
+                Private knowledge retrieval
+              </div>
+
+              <div class="capability">
+                <span class="capability-icon">⌕</span>
+                Intelligent web fallback
+              </div>
+
+              <div class="capability">
+                <span class="capability-icon">✓</span>
+                Evidence-based answers
+              </div>
+            </div>
+          </div>
+
+          <!-- Initial assistant message -->
           <div class="message assistant">
-            <div class="avatar">AI</div>
+            <div class="avatar">F</div>
+
             <div class="bubble">
-              <strong>How can I help with IT support?</strong>
+              <strong>Hey! I'm your FixPath IT Support Copilot.</strong>
               <p>
-                Try: “How do I connect to the company VPN?” or ask a question
-                that may require current external vendor information.
+                Ask me about company IT policies, password resets, VPN,
+                MFA, troubleshooting, software access and more.
               </p>
             </div>
           </div>
+
         </section>
 
-        <section class="composer-wrap">
+
+        <!-- CHAT COMPOSER -->
+        <section class="composer-section">
+
+          <div class="suggestion-heading">
+            <span>TRY ASKING</span>
+            <span class="suggestion-line"></span>
+          </div>
+
           <div class="examples">
-            <button class="example">
+            <button type="button" class="example">
+              <span class="example-icon">⌁</span>
               How do I connect to the company VPN?
             </button>
-            <button class="example">What is our password reset policy?</button>
-            <button class="example">
+
+            <button type="button" class="example">
+              <span class="example-icon">⌑</span>
+              What is our password reset policy?
+            </button>
+
+            <button type="button" class="example">
+              <span class="example-icon">↗</span>
               What is the latest Microsoft Teams outage guidance?
             </button>
           </div>
+
           <form id="chatForm" class="composer">
-            <textarea
-              id="question"
-              rows="2"
-              placeholder="Ask an IT support question..."
-              required
-            ></textarea>
-            <button type="submit" class="send-btn">Ask Agent</button>
+
+            <div class="composer-input-wrap">
+              <textarea
+                id="question"
+                rows="2"
+                placeholder="Ask FixPath anything about IT support..."
+                required
+              ></textarea>
+
+              <div class="input-hint">
+                <span>Grounded answers from your knowledge base</span>
+                <span class="keyboard-hint">ENTER TO SEND</span>
+              </div>
+            </div>
+
+            <button type="submit" class="send-btn">
+              <span>Ask Copilot</span>
+              <span class="send-icon">↗</span>
+            </button>
+
           </form>
+
+          <div class="composer-footer">
+            <span>FixPath can make mistakes. Verify critical IT instructions.</span>
+            <span>Powered by Agentic RAG</span>
+          </div>
+
         </section>
+
       </main>
 
+
+      <!-- RIGHT AGENT TRACE PANEL -->
       <aside class="trace-panel">
-        <h2>Agent Trace</h2>
-        <p class="muted">Watch LangGraph decisions while the request runs.</p>
-        <div id="trace" class="trace-list">
-          <div class="empty">No request yet.</div>
+
+        <div class="trace-header">
+          <div>
+            <span class="trace-eyebrow">OBSERVABILITY</span>
+            <h2>Agent Trace</h2>
+            <p>Live workflow execution details.</p>
+          </div>
+
+          <div class="trace-header-icon">⌘</div>
         </div>
-        <div class="source-box">
-          <span>Final Source</span>
-          <strong id="sourceUsed">—</strong>
+
+        <div class="trace-status-card">
+          <div class="trace-status-top">
+            <span>EXECUTION STATUS</span>
+            <span class="trace-live-dot"></span>
+          </div>
+
+          <strong>Ready for request</strong>
+          <p>Execution details will appear here after you ask a question.</p>
         </div>
+
+        <div class="trace-content">
+          <div class="trace-section-heading">
+            <span>WORKFLOW EVENTS</span>
+            <span class="event-label">LANGGRAPH</span>
+          </div>
+
+          <div id="trace" class="trace-list">
+            <div class="empty">
+              <span class="empty-icon">⌁</span>
+              <span>No execution events yet.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="trace-bottom">
+          <div class="source-box">
+            <div class="source-heading">
+              <span class="source-symbol">◈</span>
+              <span>FINAL SOURCE</span>
+            </div>
+
+            <strong id="sourceUsed">—</strong>
+
+            <p>Evidence source used for the final answer.</p>
+          </div>
+
+          <div class="trace-footer">
+            <span class="trace-footer-dot"></span>
+            Workflow monitoring enabled
+          </div>
+        </div>
+
       </aside>
+
     </div>
 
+
+    <!-- DOCUMENT UPLOAD MODAL -->
     <div id="uploadModal" class="modal hidden">
+
       <div class="modal-card">
+
         <div class="modal-head">
-          <h2>Ingest Company Document</h2>
-          <button id="closeUpload">×</button>
+          <div class="modal-title-group">
+            <div class="modal-icon">↥</div>
+            <div>
+              <span class="modal-eyebrow">KNOWLEDGE MANAGEMENT</span>
+              <h2>Add Company Document</h2>
+            </div>
+          </div>
+
+          <button
+            id="closeUpload"
+            class="modal-close"
+            type="button"
+            aria-label="Close upload dialog"
+          >
+            ×
+          </button>
         </div>
-        <p class="muted">
-          Upload PDF, TXT, Markdown, or DOCX. The document is chunked, embedded,
-          and indexed into Pinecone.
+
+        <p class="modal-description">
+          Upload an internal company document to make its information
+          available to FixPath for future questions.
         </p>
-        <input id="adminKey" type="password" placeholder="Admin API key" />
-        <input id="fileInput" type="file" accept=".pdf,.txt,.md,.docx" />
-        <button id="uploadBtn" class="send-btn full">Index Document</button>
+
+        <div class="upload-info">
+          <div class="upload-info-icon">✦</div>
+          <div>
+            <strong>How document indexing works</strong>
+            <p>
+              Your document is processed, split into chunks, embedded
+              and indexed in the private knowledge base.
+            </p>
+          </div>
+        </div>
+
+        <label class="field-label" for="adminKey">ADMIN API KEY</label>
+        <input
+          id="adminKey"
+          type="password"
+          placeholder="Enter your admin API key"
+          autocomplete="off"
+        />
+
+        <label class="field-label" for="fileInput">SELECT DOCUMENT</label>
+        <input
+          id="fileInput"
+          type="file"
+          accept=".pdf,.txt,.md,.docx"
+        />
+
+        <div class="supported-formats">
+          Supported formats: PDF, TXT, MD, DOCX
+        </div>
+
+        <button id="uploadBtn" class="send-btn full" type="button">
+          <span>Index Document</span>
+          <span class="send-icon">↗</span>
+        </button>
+
         <div id="uploadStatus" class="upload-status"></div>
+
+        <div class="modal-security-note">
+          <span>◈</span>
+          Private knowledge base ingestion
+        </div>
+
       </div>
     </div>
+
 
     <script src="/static/js/app.js"></script>
   </body>

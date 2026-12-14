@@ -1,6 +1,5 @@
 import logging
 from typing import Literal
-from langchain_groq import ChatGroq
 from langchain_tavily import TavilySearch
 from langgraph.graph import StateGraph, START, END
 from app.core.config import get_settings
@@ -58,18 +57,54 @@ def add_trace(state: AgentState, message: str):
 
 # Creating route's
 
+
 def route_question(state: AgentState):
-    router = llm().with_structured_output(RouteDecision, method="json_mode")
+    # Initialize the structured router using Groq
+    router = llm().with_structured_output(
+        RouteDecision,
+        method="json_mode"
+    )
+
+    # Classify the user's question
     decision = router.invoke(f"""
-    You route messages for an enterprise IT support assistant.
-    Use kb for questions about company IT policies, VPN, password reset, MFA, laptop setup,
-    software access, security, email, devices, troubleshooting, or technology support.
-    Use direct only for greetings, thanks, or casual chat that needs no company knowledge.
+    You are an intent classifier for an enterprise IT support assistant.
+
+    Rules:
+    - Use "direct" ONLY for simple greetings, thanks, and casual conversation.
+    - Use "kb" for every actual question or information request.
+    - Company policies, VPN, passwords, MFA, software, security,
+      troubleshooting, devices, and IT procedures MUST use "kb".
+    - Never classify an actual question as "direct" simply because
+      it is short or conversational.
+
+    Examples:
+    "Hello" -> direct
+    "Thank you" -> direct
+    "How do I reset my password?" -> kb
+    "What is the VPN procedure?" -> kb
+    "Can I share my MFA code?" -> kb
+    "My laptop is not connecting to Wi-Fi" -> kb
+
     Question: {state['question']}
-    Return valid JSON like {{"route":"kb"}}.
+
+    Return valid JSON: {{"route":"kb"}} or {{"route":"direct"}}
     """)
 
-    return {"source_used": decision.route, "trace": add_trace(state, f"Router → {decision.route.upper()}")}
+    # Log the routing decision for debugging
+    logger.info(
+        "Router decision | Question: %s | Route: %s",
+        state["question"],
+        decision.route
+    )
+
+    return {
+        "source_used": decision.route,
+        "trace": add_trace(
+            state,
+            f"Router → {decision.route.upper()}"
+        )
+    }
+
 
 def route_after_router(state: AgentState) -> Literal["retrieve_kb", "direct_answer"]:
     return "retrieve_kb" if state["source_used"] == "kb" else "direct_answer"

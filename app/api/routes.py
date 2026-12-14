@@ -34,3 +34,24 @@ def chat(payload: ChatRequest):
 
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+@router.post("/ingest")
+async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default="")):
+    if x_admin_key != settings.admin_api_key:
+        raise HTTPException(status_code=401, detail="Invalid admin key")
+    
+    suffix = Path(file.filename or "").suffix.lower()
+    if suffix not in SUPPORTED:
+        raise HTTPException(status_code=400, detail=f"Supported: {', '.join(sorted(SUPPORTED))}")
+    
+    upload_dir = Path(settings.upload_dir)
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    destPath = upload_dir / Path(file.filename).name
+    destPath.write_bytes(await file.read())
+    
+    docs = load_file(destPath)
+    chunks = chunk_documents(docs)
+    
+    ids = add_documents(chunks)
+    
+    return {"message": "Document indexed", "file": destPath.name, "chunks": len(chunks), "ids_created": len(ids) }

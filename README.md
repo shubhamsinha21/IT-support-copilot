@@ -371,7 +371,7 @@ This is a learning and demonstration project, not a certified enterprise securit
 
 ## Project Status
 
-**Currently in development.**
+**Currently in development.** yes
 
 The initial work focuses on understanding and implementing the document ingestion and semantic retrieval pipeline. Additional agentic capabilities and application components will be developed incrementally.
 
